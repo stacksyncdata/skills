@@ -184,9 +184,9 @@ Use when the person wants the sync faster or slower, fewer API calls, or a per-a
 Tools: `syncs_get`, `syncs_save`
 
 1. Call `syncs_save` with `sync_id` and only the changed fields:
-   - `max_records_sync_delay_in_seconds` (Data Sync Frequency): `0` (0 seconds of added wait), `30` at least once a
-     minute, `150` every 5 minutes, `450` every 15 minutes, `1800` every hour, `10800` every 6
-     hours, `43200` every 24 hours. Choose the slowest value the business accepts.
+   - `max_records_sync_delay_in_seconds` (Data Sync Frequency): one of the values `syncs_save` lists
+     for it, the same choices as the sync page, in seconds between runs (`0` = 0 seconds of added
+     wait, `900` at least once every 15 minutes). Choose the slowest value the business accepts.
    - `app_1.rate_limit` / `app_2.rate_limit`: `rate` calls per `frequency` seconds (1, 60, 3600 or
      86400). Prefer per second or per minute; an hourly or daily limit holds changes until it
      resets. Changes wait at the limit, they do not fail.

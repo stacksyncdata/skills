@@ -24,7 +24,7 @@ are not written. Leave out `unavailable_parts`: a save that sends it is refused.
 | `app_1.connection_id`, `app_2.connection_id` | Required | Not changed | The connection each app uses, from `connections_list` |
 | `table_pairs` | Required, at least 1 | Optional; when sent, the FULL list | The tables that sync, one pair per entry |
 | `sync_name` | Not used (use `name`) | Optional | Renames the sync, 3 to 63 characters |
-| `max_records_sync_delay_in_seconds` | Optional | Optional | Data Sync Frequency: `0` real time (0 seconds of added wait), `30` at least once a minute, `150` every 5 minutes, `450` every 15 minutes, `1800` every hour, `10800` every 6 hours, `43200` every 24 hours |
+| `max_records_sync_delay_in_seconds` | Optional | Optional | Data Sync Frequency, in seconds between runs: one of the values `syncs_save` lists for it, the same choices as the sync page (`0` = 0 seconds of added wait, `900` at least once every 15 minutes) |
 | `app_1` / `app_2` `.delete_protection` | Optional | Optional | `true` stops deletes from the other app reaching this app |
 | `app_1` / `app_2` `.rate_limit` | Optional | Optional | `{ "rate": 5, "frequency": 1 }`: at most `rate` API calls per `frequency` seconds (1, 60, 3600 or 86400) |
 | `app_1` / `app_2` `.bulk_api_access` | Optional | Optional | Salesforce apps only: turns the bulk API on or off |
@@ -71,7 +71,7 @@ Edit: keep the account pair, add contacts one way, and sync at least once every 
 
 ```json
 {
-  "max_records_sync_delay_in_seconds": 1800,
+  "max_records_sync_delay_in_seconds": 3600,
   "table_pairs": [
     { "app_1_table_name": "Account", "app_2_table_name": "account", "flow_direction": "both" },
     { "app_1_table_name": "Contact", "app_2_table_name": "contact", "flow_direction": "app_1_to_app_2" }
