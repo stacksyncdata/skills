@@ -16,7 +16,7 @@ metadata:
 - Values are computed in a warehouse (a score, a segment, a lifetime value) and people need them
   in an app.
 - Each warehouse row matches one app record by a key, such as the app's record id or an email.
-- A refresh every 15 minutes to every 24 hours is enough (Data Sync Frequency `450` to `43200`
+- A refresh every 15 minutes to every 24 hours is enough (Data Sync Frequency `900` to `86400`
   seconds).
 
 ## Why this design
