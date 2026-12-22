@@ -52,8 +52,9 @@ order; [the product rules](references/product-rules.md) cover what the error tex
    rules](references/product-rules.md)).
 2. **Read the logs.** Group the failed runs by failed step and error, then open one run of each
    group: `workflows_runs` with its `run_id` gives each step's input, output and error; add a
-   `step_id` for one step in full. Call `workflows_get` to map each step id to its name and read
-   the step's configuration. Code steps write `print()` and `console.log()` output as `stdout` in
+   `step_id` for one step in full. To open several runs, pass up to 20 of their ids in `run_ids`
+   in one call instead of one `run_id` per call. Call `workflows_get` to map each step id to its
+   name and read the step's configuration. Code steps write `print()` and `console.log()` output as `stdout` in
    the step's log whose `log_type` is `execution_metadata`. When the error names a field or a
    value, read the step's form: `connectors_module_form` with the step's `module_id`,
    `module_version`, `connection_id` and its values shows the fields and the choices the app
