@@ -260,7 +260,7 @@ Tools: `workflows_runs`, `workflows_get`
    `time_range_end`, ISO 8601). Add `query` `workflow.execution_status='ERROR'` for failures.
    `limit` takes up to 1,000 (30 by default); pass `next_cursor` as `cursor` for the next page.
 2. Call it with a `run_id` for each step's input, output and error; add a `step_id` for one step
-   in full. Code steps' `print()` and `console.log()` output is `stdout` in the log whose
+   in full. For several runs, pass up to 20 of their ids in `run_ids` in one call. Code steps' `print()` and `console.log()` output is `stdout` in the log whose
    `log_type` is `execution_metadata`.
 3. Map step ids to step names with `workflows_get`.
 
